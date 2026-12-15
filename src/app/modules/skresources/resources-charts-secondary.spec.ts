@@ -30,8 +30,7 @@ function service(own: string[] | null | undefined, main: string[] | null) {
     listChartsFromServer: vi.fn(async () => [chart('a'), chart('b')]),
     appendOSM: (l: FBCharts) => l,
     sortByScaleDesc: (l: FBCharts) => l,
-    arrangeChartLayers: (l: FBCharts) => l,
-    migrateAdoptedOverlays: (): void => undefined
+    arrangeChartLayers: (l: FBCharts) => l
   });
   const list = () =>
     (svc as unknown as { secondaryChartList: () => FBCharts })

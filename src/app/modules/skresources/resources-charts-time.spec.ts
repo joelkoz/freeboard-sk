@@ -228,8 +228,7 @@ describe('refreshing the chart list', () => {
       appendOSM: (l: FBCharts) => l,
       sortByScaleDesc: (l: FBCharts) => l,
       arrangeChartLayers: (l: FBCharts) => l,
-      setMapZoomRange: (): void => undefined,
-      migrateAdoptedOverlays: (): void => undefined
+      setMapZoomRange: (): void => undefined
     });
 
     await svc.refreshCharts();
@@ -264,8 +263,7 @@ describe('a chart that is not shown', () => {
       appendOSM: (l: FBCharts) => l,
       sortByScaleDesc: (l: FBCharts) => l,
       arrangeChartLayers: (l: FBCharts) => l,
-      setMapZoomRange: (): void => undefined,
-      migrateAdoptedOverlays: (): void => undefined
+      setMapZoomRange: (): void => undefined
     });
     const show = async () => {
       served.list = listing(true);
@@ -535,7 +533,6 @@ describe('time dimension refresh', () => {
       set: (v: FBCharts) => void;
     };
     chartTimeRefreshers: Refreshers;
-    adoptedOverlays: Map<string, string>;
     syncChartTimeRefreshers: (charts: FBCharts) => void;
     fromServer: (c: string, id: string) => Promise<SKChart>;
     chartTimeFromMapService: (
@@ -569,7 +566,6 @@ describe('time dimension refresh', () => {
     const internals = svc as unknown as Internals;
     internals.chartCacheSignal = signal(charts());
     internals.chartTimeRefreshers = new Map();
-    internals.adoptedOverlays = new Map();
     internals.app = { debug: () => undefined };
     internals.fromServer =
       fresh ??
@@ -764,24 +760,6 @@ describe('time dimension refresh', () => {
       await tick(STEP);
       expect(resource).toHaveBeenCalledTimes(1);
       expect(service).not.toHaveBeenCalled();
-      expect(internals.putToServer).not.toHaveBeenCalled();
-    });
-
-    it('refreshes an adopted Overlay in memory only -- it has no resource to write', async () => {
-      const service = vi.fn((_c: FBChart) =>
-        Promise.resolve({ time: listed(-9, 1) })
-      );
-      const { internals } = refreshing(
-        () => [['overlay-x', userAdded(listed(-10, 0)), true]],
-        undefined,
-        service
-      );
-      internals.adoptedOverlays.set('overlay-x', 'x');
-      internals.syncChartTimeRefreshers([]);
-      internals.syncChartTimeRefreshers(internals.chartCacheSignal());
-      await tick(0);
-      expect(service).toHaveBeenCalled();
-      expect(internals.chartCacheSignal()[0][1].time).toEqual(listed(-9, 1));
       expect(internals.putToServer).not.toHaveBeenCalled();
     });
 

@@ -45,7 +45,6 @@ function svcWithPrefs(
       debug: vi.fn()
     },
     // Field initialisers do not run on a bare prototype instance.
-    adoptedOverlays: new Map(),
     chartCacheSignal: signal<FBCharts>([]),
     secondaryChartList: signal<FBCharts>([])
   });

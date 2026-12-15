@@ -200,13 +200,15 @@ function migrate(settings: LegacyAppConfig) {
     legacyResources.video = { url: '' } as typeof legacyResources.video;
   }
   if (isSection(selections)) {
-    for (const key of ['chartOrder', 'tracks', 'infolayers'] as const) {
+    for (const key of ['chartOrder', 'tracks'] as const) {
       if (typeof selections[key] === 'undefined') {
         selections[key] = [];
       }
     }
     // legacy notes selections section
     delete selections.notes;
+    // legacy Overlays selections; Overlays are charts now (#784)
+    delete selections.infolayers;
     // an `exclusive` show saved as the baseline is now a reset plus a rule
     // Only well-formed selections are merged: a corrupt one would throw
     // there, and the schema cleanup below deals with it instead.

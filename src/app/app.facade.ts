@@ -168,14 +168,6 @@ export class AppFacade extends InfoService {
       featureKey: 'resourceTracks'
     },
     {
-      // Legacy Overlays: read for adoption as charts (#784), never created.
-      // The flag only gates the "Overlays have moved" menu signpost.
-      name: 'infolayers',
-      description: 'Freeboard map overlays.',
-      featureKey: 'infoLayers',
-      createIfMissing: false
-    },
-    {
       name: 'groups',
       description: 'Freeboard resource groups.',
       featureKey: 'resourceGroups'
@@ -265,7 +257,6 @@ export class AppFacade extends InfoService {
     notificationApi: boolean;
     resourceGroups: boolean;
     resourceTracks: boolean;
-    infoLayers: boolean;
     buddyList: boolean;
     tidalApi: boolean;
     tracksApi: boolean;
@@ -278,7 +269,6 @@ export class AppFacade extends InfoService {
     notificationApi: false,
     resourceGroups: false, // ability to store resource groups
     resourceTracks: false, // ability to store track resources
-    infoLayers: false, // legacy Overlays collection present (#784 signpost)
     buddyList: false,
     tidalApi: false,
     tracksApi: false, // v2 Track API with a registered provider (#820)

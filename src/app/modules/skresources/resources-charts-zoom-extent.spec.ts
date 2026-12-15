@@ -57,8 +57,7 @@ describe('map zoom extent (#552)', () => {
       listChartsFromServer: vi.fn(async () => served),
       appendOSM: (l: FBCharts) => l,
       sortByScaleDesc: (l: FBCharts) => l,
-      arrangeChartLayers: (l: FBCharts) => l,
-      migrateAdoptedOverlays: (): void => undefined
+      arrangeChartLayers: (l: FBCharts) => l
     });
 
     await svc.refreshCharts();

@@ -41,12 +41,6 @@
         <mat-icon>dashboard_customize</mat-icon>
         &nbsp;Layouts
       </button>
-      @if (app.featureFlags().infoLayers) {
-        <button mat-menu-item (click)="showOverlaysMoved()">
-          <mat-icon>layers</mat-icon>
-          &nbsp;Overlays
-        </button>
-      }
 
       <mat-divider></mat-divider>
       <button mat-menu-item>

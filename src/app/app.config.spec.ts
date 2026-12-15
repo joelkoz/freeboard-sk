@@ -52,6 +52,7 @@ const legacyConfig = (): LegacyAppConfig => {
     ]
   };
   cfg.selections.notes = ['n1'];
+  cfg.selections.infolayers = ['ov1'];
   return cfg;
 };
 
@@ -464,6 +465,12 @@ describe('cleanConfig() legacy migration', () => {
     expect(cfg.selections).not.toHaveProperty('notes');
   });
 
+  it('drops the legacy selections.infolayers list', () => {
+    const cfg = legacyConfig();
+    cleanConfig(cfg, {});
+    expect(cfg.selections).not.toHaveProperty('infolayers');
+  });
+
   // An `exclusive` show was saved as the baseline before #1459.
   it('turns a selection baseline into baseline none plus a show rule', () => {
     const cfg: LegacyAppConfig = defaultConfig();
@@ -571,7 +578,8 @@ describe('cleanConfig() legacy migration', () => {
  * `map.s57Options.shallowWaterDangers`, `map.s57Options.fullLightLines`,
  * `map.s57Options.ignoreScaleMinimum`, `map.s57Options.s101Text`,
  * `map.s57Options.s101Layers`,
- * `map.s57Options.fishingProtectedAreas`).
+ * `map.s57Options.fishingProtectedAreas`), and without each setting dropped
+ * since (`selections.infolayers`).
  */
 describe('cleanConfig() on configs saved by earlier releases', () => {
   for (const { savedBy, saved, cleaned } of savedConfigs.configs) {
@@ -693,11 +701,9 @@ describe('cleanConfig() defaults', () => {
     const cfg = defaultConfig();
     (cfg.selections.tracks as unknown[]) = ['a', null, 'b'];
     (cfg.selections.aisTargets as unknown[]) = [1, 'c'];
-    cfg.selections.infolayers = null;
     cleanConfig(cfg, {});
     expect(cfg.selections.tracks).toEqual(['a', 'b']);
     expect(cfg.selections.aisTargets).toEqual(['c']);
-    expect(cfg.selections.infolayers).toBeNull();
   });
 
   it('keeps settings and choices this release does not know', () => {
@@ -741,15 +747,13 @@ describe('cleanConfig() for sections saved before a setting existed', () => {
     expect(cfg.units.length).toBe('m');
   });
 
-  it('gives selections saved without chart order, tracks or info layers empty lists', () => {
+  it('gives selections saved without chart order or tracks empty lists', () => {
     const cfg: LegacyAppConfig = defaultConfig();
     unset(cfg.selections, 'chartOrder');
     unset(cfg.selections, 'tracks');
-    unset(cfg.selections, 'infolayers');
     cleanConfig(cfg, {});
     expect(cfg.selections.chartOrder).toEqual([]);
     expect(cfg.selections.tracks).toEqual([]);
-    expect(cfg.selections.infolayers).toEqual([]);
   });
 
   it('shows every loaded waypoint by default', () => {

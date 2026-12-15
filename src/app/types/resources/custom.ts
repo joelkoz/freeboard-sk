@@ -1,5 +1,4 @@
 import { MultiLineStringFeature } from './geojson';
-import type { TimeDef } from 'src/app/modules/skresources/components/charts/maplib';
 
 // *** Freeboard defined RESOURCE types
 
@@ -7,31 +6,6 @@ export type Tracks = { [id: string]: TrackResource };
 
 export interface TrackResource {
   feature: MultiLineStringFeature;
-}
-
-/**
- * Legacy Overlays (`infolayers` collection, Freeboard 2.19 – 3.1). Overlays
- * were folded into charts (#784): entries are read only, to be adopted as
- * charts and migrated to chart resources -- see `lib/overlay-charts.ts`.
- * Nothing creates or updates one any more.
- */
-export type InfoLayers = { [id: string]: InfoLayerResource };
-
-export interface InfoLayerResource extends CustomResource {
-  name: string;
-  description: string;
-  type: 'InfoLayer';
-  values: {
-    url: string;
-    sourceType: 'WMTS' | 'WMS';
-    layers: string[];
-    opacity: number;
-    minZoom: number;
-    maxZoom: number;
-    refreshInterval?: number;
-    // time dimension parsed from the source's capabilities
-    time?: TimeDef;
-  };
 }
 
 export type CustomResources = { [id: string]: CustomResource };

@@ -386,7 +386,6 @@ export const AppConfigSchema = Type.Object({
      * Fishing (30) and Pleasure (36). */
     aisPleasureRowApplied: bool(true),
     aisState: strings(), // ais state values used to filter targets
-    infolayers: nullable(Type.Array(Type.String())),
     weatherWindEnabled: bool(false),
     oceanCurrentsEnabled: bool(false),
     tidalCurrentsEnabled: bool(false),

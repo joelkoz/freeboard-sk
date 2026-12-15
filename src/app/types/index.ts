@@ -161,6 +161,7 @@ export type LegacyAppConfig = Omit<
   > & {
     chartsInViewOnly?: IAppConfig['selections']['chartsInViewOnly']; // added later; filled in as false
     notes?: unknown; // legacy notes selections section; dropped
+    infolayers?: unknown; // legacy Overlays selections; dropped
     // before #1459 an `exclusive` show was saved as a selection baseline
     waypointDisplay?: {
       baseline: SavedDisplayBaseline;

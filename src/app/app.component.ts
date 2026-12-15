@@ -1109,18 +1109,6 @@ export class AppComponent {
     this.app.uiCtrl.update((c) => ({ ...c, darkTheme: enabled }));
   }
 
-  /**
-   * Overlays were folded into charts (#784). The menu item stays for now as a
-   * signpost, so a user looking for an Overlay in its old place is told where
-   * it went.
-   */
-  protected showOverlaysMoved() {
-    this.app.showMsgBox(
-      'Overlays have moved',
-      'Overlays have moved to the Chart list.\n\nYour existing overlays appear there as charts, with the same Time control and auto-refresh.'
-    );
-  }
-
   // ** handle map context menu selections **
   protected handleContextMenuSelection(action: string) {
     switch (action) {
